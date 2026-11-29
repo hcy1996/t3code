@@ -24,6 +24,9 @@ Enforcement points:
   `T3CODE_OTEL_SDK_DISABLED=1` for the Electron main process and everything it spawns.
 - `apps/desktop/src/backend/DesktopBackendConfiguration.ts` — passes the same overrides to the
   embedded server child process.
+- `apps/server/src/telemetry/AnalyticsService.test.ts` — intentionally deleted. Its tests assert
+  upstream opt-in telemetry, which this fork removed. `update-personal.sh` fails if a rebase
+  brings the file back.
 
 Context:
 

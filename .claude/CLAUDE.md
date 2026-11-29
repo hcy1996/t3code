@@ -22,5 +22,7 @@ Enforcement points (do not remove):
   `T3CODE_OTEL_SDK_DISABLED=1`.
 - `apps/desktop/src/backend/DesktopBackendConfiguration.ts` — passes the same overrides to the
   embedded server.
+- `apps/server/src/telemetry/AnalyticsService.test.ts` — deleted on purpose; do not restore it
+  from upstream. `update-personal.sh` fails if a rebase brings it back.
 
 Full details: `docs/personal/personal-fork.md`.
