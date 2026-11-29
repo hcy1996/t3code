@@ -71,6 +71,12 @@ grep -q 'T3 Code (Personal)' apps/desktop/package.json || die "personal product 
 grep -q '\.t3-personal' apps/desktop/src/app/DesktopStatePaths.ts || die "personal data home missing after update"
 grep -q 't3code-personal' apps/desktop/src/app/DesktopUserData.ts || die "personal Electron userData missing after update"
 
+log "Verifying telemetry stays disabled"
+grep -q 'PERSONAL FORK: product analytics is permanently disabled' apps/server/src/telemetry/AnalyticsService.ts || die "telemetry kill-switch missing after update (see docs/personal/personal-fork.md)"
+grep -q 'const enabledAtStartup: boolean = false;' apps/server/src/telemetry/AnalyticsService.ts || die "telemetry kill-switch changed after update (see docs/personal/personal-fork.md)"
+grep -q 'T3CODE_OTEL_SDK_DISABLED' apps/desktop/src/main.ts || die "desktop telemetry opt-out missing after update (see docs/personal/personal-fork.md)"
+grep -q 'DO_NOT_TRACK' apps/desktop/src/backend/DesktopBackendConfiguration.ts || die "backend telemetry opt-out missing after update (see docs/personal/personal-fork.md)"
+
 log "Typechecking web"
 vp run --filter @t3tools/web typecheck
 log "Typechecking desktop"

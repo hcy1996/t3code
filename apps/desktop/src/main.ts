@@ -5,6 +5,12 @@ for (const stream of [process.stdout, process.stderr]) {
   stream.on("error", handleStdioError);
 }
 
+// PERSONAL FORK: never send telemetry, relay tracing, or third-party usage reports.
+// See docs/personal/personal-fork.md. Keep this when syncing upstream.
+process.env.DO_NOT_TRACK = "1";
+process.env.T3CODE_TELEMETRY_ENABLED = "false";
+process.env.T3CODE_OTEL_SDK_DISABLED = "1";
+
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
