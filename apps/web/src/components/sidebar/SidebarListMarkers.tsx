@@ -75,6 +75,27 @@ export function SidebarSectionPlaceholder(props: {
   );
 }
 
+/** A section header for groups that have no shelf drop target of their own. */
+export function SidebarGroupHeader(props: {
+  label: string;
+  count: number;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <li className="mx-0.5 mt-2 h-8 list-none">
+      <CollapsibleSectionHeader
+        expanded={props.expanded}
+        onClick={props.onToggle}
+        tone="muted"
+        accessory={<span className="font-normal tabular-nums">{props.count}</span>}
+      >
+        {props.label}
+      </CollapsibleSectionHeader>
+    </li>
+  );
+}
+
 export function SidebarDragBoundary(props: {
   marker: "pinned-header" | "pinned-divider";
   label: string;

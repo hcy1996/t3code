@@ -157,4 +157,6 @@ export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-lo
 
 export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
 
+export const RUN_PERSONAL_UPDATE_CHANNEL = "desktop:run-personal-update";
+
 export const START_FILE_DRAG_CHANNEL = "desktop:start-file-drag";

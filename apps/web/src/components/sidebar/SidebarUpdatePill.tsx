@@ -205,6 +205,7 @@ function SidebarUpdateControl() {
   const state = useDesktopUpdateState();
   const gt = useGT();
   const messages = useMessages();
+  const runLocalUpdate = window.desktopBridge?.runPersonalUpdate;
   // The desktop updates this machine, whose policy the primary environment reports.
   const updatesDenial = managedUpdatesDenial(usePrimaryManagedPolicy(), messages);
   const [isActionPending, setIsActionPending] = useState(false);
@@ -262,6 +263,8 @@ function SidebarUpdateControl() {
     isDownloading,
     showCheckIcon,
   });
+  const localUpdateIdle =
+    runLocalUpdate !== undefined && !runsEverything && !showUpdateDetails && !showCheckIcon;
   const idleTooltip =
     !showUpdateDetails && !showCheckIcon
       ? getDesktopUpdateIdleTooltip(state, updatesDenial, messages)
@@ -281,7 +284,9 @@ function SidebarUpdateControl() {
       ? false
       : showUpdateDetails
         ? isDesktopUpdateButtonDisabled(state)
-        : !canCheckForUpdate(state);
+        : localUpdateIdle
+          ? false
+          : !canCheckForUpdate(state);
   const isInteractionDisabled = disabled || isActionPending || isRunningEverything;
   const showReleaseNotesPopover =
     !isRunningEverything && shouldUseSidebarUpdateReleaseNotesPopover(showUpdateDetails, state);
@@ -299,6 +304,11 @@ function SidebarUpdateControl() {
   const handleAction = async () => {
     const bridge = window.desktopBridge;
     if (isInteractionDisabled) return;
+
+    if (localUpdateIdle) {
+      void runLocalUpdate?.();
+      return;
+    }
 
     if (confirmsEverything) {
       setIsConfirmingEverything(true);
