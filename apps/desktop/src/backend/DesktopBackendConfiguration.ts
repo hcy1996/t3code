@@ -577,6 +577,9 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       cwd: environment.backendCwd,
       env: {
         ...backendChildEnvPatch(),
+        DO_NOT_TRACK: "1",
+        T3CODE_TELEMETRY_ENABLED: "false",
+        T3CODE_OTEL_SDK_DISABLED: "1",
         ELECTRON_RUN_AS_NODE: "1",
         T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
         T3CODE_CLI_PATH: Option.getOrUndefined(input.cliPath),
