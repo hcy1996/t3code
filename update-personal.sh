@@ -76,6 +76,7 @@ grep -q 'PERSONAL FORK: product analytics is permanently disabled' apps/server/s
 grep -q 'const enabledAtStartup: boolean = false;' apps/server/src/telemetry/AnalyticsService.ts || die "telemetry kill-switch changed after update (see docs/personal/personal-fork.md)"
 grep -q 'T3CODE_OTEL_SDK_DISABLED' apps/desktop/src/main.ts || die "desktop telemetry opt-out missing after update (see docs/personal/personal-fork.md)"
 grep -q 'DO_NOT_TRACK' apps/desktop/src/backend/DesktopBackendConfiguration.ts || die "backend telemetry opt-out missing after update (see docs/personal/personal-fork.md)"
+[ ! -e apps/server/src/telemetry/AnalyticsService.test.ts ] || die "upstream telemetry tests returned after update; delete them (see docs/personal/personal-fork.md)"
 
 log "Typechecking web"
 vp run --filter @t3tools/web typecheck
