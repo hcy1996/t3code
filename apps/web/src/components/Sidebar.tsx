@@ -3884,7 +3884,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       activeGroupCount > 0 && projectFolders === null ? (
                         <SidebarGroupHeader
                           key="active-group-header"
-                          label={gt("Active", { $context: "sidebar section" })}
+                          label={gt({ context: "sidebar section" })`Active`}
                           count={activeGroupCount}
                           expanded={activeSectionExpanded}
                           onToggle={toggleActiveSection}
@@ -3894,7 +3894,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       pinnedThreads.length > 0 ? (
                         <SidebarGroupHeader
                           key="pinned-group-header"
-                          label={gt("Pinned", { $context: "sidebar section" })}
+                          label={gt({ context: "sidebar section" })`Pinned`}
                           count={pinnedThreads.length}
                           expanded={pinnedSectionExpanded}
                           onToggle={togglePinnedSection}

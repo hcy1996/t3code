@@ -10,8 +10,8 @@ export function SidebarLayoutToggle() {
 
   return (
     <SidebarHeaderIconButton
-      label={gt("Sidebar layout")}
-      tooltip={gt("Boring sidebar (group by project)")}
+      label={gt`Sidebar layout`}
+      tooltip={gt`Boring sidebar (group by project)`}
       isActive={grouped}
       aria-pressed={grouped}
       onClick={() => {

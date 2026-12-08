@@ -46,7 +46,7 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 log "Fetching upstream tags"
-git fetch origin --tags --prune
+git fetch upstream --tags --prune
 
 TARGET="$(git tag --sort=-v:refname -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)"
 [ -n "${TARGET}" ] || die "no stable semver tag found"
